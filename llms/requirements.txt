@@ -76,3 +76,9 @@ requests
 httpx
 python-dotenv
 pydantic
+
+
+# ==========================================
+# Tavily
+# ==========================================
+langchain_tavily 
