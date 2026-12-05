@@ -7,9 +7,7 @@ from langchain.chat_models import init_chat_model
 import asyncio
 
 servers = MultiServerMCPClient(
-    {"Math Server": {
-        "url": "http://localhost:9999/mcp",
-        "transport": "streamable_http"},
+    {
      "File Server:": {
         "url": "http://localhost:9000/mcp",
         "transport": "streamable_http"}
@@ -19,10 +17,10 @@ servers = MultiServerMCPClient(
 
 async def process():
     tools = await servers.get_tools()
-    model = init_chat_model("gemini-2.5-flash", model_provider="google-genai")
+    model = init_chat_model("gemini-3.5-flash-lite", model_provider="google-genai")
     agent = create_agent(model, tools)
     
-    human_message = HumanMessage("Get contents of names.txt file")
+    human_message = HumanMessage("Get contents of names.txt file. If content is empty string then assume the operation failed.")
     file_response = await agent.ainvoke({"messages": [human_message]})
    
     for msg in file_response['messages']:
